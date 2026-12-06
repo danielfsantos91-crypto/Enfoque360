@@ -1,0 +1,24 @@
+name: Publicar Enfoque360
+on:
+  push:
+    branches: [migracao-portal]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: enfoque360-production
+  cancel-in-progress: false
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validar arquivos antes de publicar
+        run: node build.mjs
+      - name: Publicar na Cloudflare
+        run: npx --yes wrangler deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
