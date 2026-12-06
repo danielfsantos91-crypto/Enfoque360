@@ -1,0 +1,1 @@
+window.MARCA={logo:"assets/logo.png",mascote:"assets/mascote.png",nome:"Enfoque 360°",slogan:"Foco na transparência e eficiência"};
