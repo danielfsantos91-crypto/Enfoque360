@@ -27,7 +27,7 @@ const refs = [...html.matchAll(/(?:href|src)\s*=\s*["']([^"']+)["']/gi)].map(m =
 for (const ref of refs) {
   if (/^(?:https?:|mailto:|tel:|data:|javascript:|#|\/\/)/i.test(ref)) continue;
   const pathname = decodeURIComponent(ref.split(/[?#]/)[0]);
-  if (!pathname) continue;
+  if (!pathname || /\$\{|\{\{/.test(pathname)) continue;
   const target = resolve(root, pathname.replace(/^\//, ''));
   if (!(target === root || target.startsWith(root + '/')) || !existsSync(target))
     errors.push('Link local sem arquivo: ' + ref);
